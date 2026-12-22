@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useStore } from '../context/StoreContext';
 import { Icon } from '../components/Icons';
 import { Reveal } from '../components/Reveal';
+import { CategoryFilterBar } from '../components/CategoryFilterBar';
+import { btn, PageHero } from '../components/UiKit';
 
-const PROJECT_CATEGORIES = [
-  'All',
+const BASE_PROJECT_CATEGORIES = [
   'Infrastructure Projects',
   'Civil Construction',
   'Commercial Construction',
@@ -17,14 +18,42 @@ export function ProjectsPage({ navigate }) {
   const { data, addInquiry, showToast } = useStore();
   const { projects, websiteSettings } = data;
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
   const [activeProject, setActiveProject] = useState(null);
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [submittedNotice, setSubmittedNotice] = useState('');
 
-  const filtered =
-    selectedCategory === 'All'
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+  const { categories, categoryCounts } = useMemo(() => {
+    const counts = {};
+    const unique = [...BASE_PROJECT_CATEGORIES];
+    for (const cat of unique) {
+      counts[cat] = 0;
+    }
+    for (const p of projects) {
+      if (counts[p.category] === undefined) {
+        unique.push(p.category);
+        counts[p.category] = 0;
+      }
+      counts[p.category] += 1;
+    }
+    return { categories: unique, categoryCounts: counts };
+  }, [projects]);
+
+  const filtered = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return projects.filter((p) => {
+      const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        (p.summary || '').toLowerCase().includes(q) ||
+        (p.location || '').toLowerCase().includes(q) ||
+        (p.scope || []).some((tag) => tag.toLowerCase().includes(q))
+      );
+    });
+  }, [projects, selectedCategory, searchQuery]);
 
   const openInquiryModal = (project) => {
     setActiveProject(project);
@@ -58,82 +87,69 @@ export function ProjectsPage({ navigate }) {
 
   return (
     <div>
-      {/* Header Banner */}
-      <section className="bg-[#171345] text-white py-16 lg:py-20 relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(circle at 75% 40%, rgba(214,182,107,0.45), transparent 50%)',
-          }}
-        />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#D6B66B]">
-            Capability Showcase
-          </span>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold max-w-3xl">
-            Infrastructure &amp; Construction Project Models
-          </h1>
-          <p className="text-white/80 max-w-2xl text-base sm:text-lg leading-relaxed">
-            Explore our scope across civil infrastructure, commercial buildings, project management, and engineering planning.
-          </p>
+      <PageHero
+        eyebrow="Capability Showcase"
+        title="Infrastructure & Construction Project Models"
+        text="Explore our scope across civil infrastructure, commercial buildings, project management, and engineering planning."
+        image="/images/project-1.png"
+      />
+
+      {/* Category Filter + Search Bar */}
+      <section className="py-8 bg-[#F8FAFC] border-b border-[#1E3A5F]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <CategoryFilterBar
+            allLabel="ALL PROJECTS"
+            categories={categories}
+            counts={categoryCounts}
+            totalCount={projects.length}
+            activeCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            searchPlaceholder="Search projects..."
+            filteredCount={filtered.length}
+            visibleCount={3}
+          />
         </div>
       </section>
 
-      {/* Transparent Demo Disclaimer Banner */}
-      <div className="bg-amber-50 border-b border-amber-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-start sm:items-center gap-3 text-xs sm:text-sm text-amber-950">
-          <span className="px-2.5 py-0.5 rounded-md bg-amber-200 text-amber-950 font-bold uppercase tracking-wider text-[11px] shrink-0">
-            Demonstration Notice
-          </span>
-          <p>
-            The project entries displayed below are illustrative sample demonstration concepts showcasing SBN INFRA &amp; SERVICES PRIVATE LIMITED's service domains and do not represent completed historical client contracts.
-          </p>
-        </div>
-      </div>
-
-      {/* Category Filter */}
-      <section className="py-12 lg:py-16 bg-[#F7F8FC]">
+      {/* Project Cards */}
+      <section className="py-12 lg:py-16 bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-wrap items-center gap-2.5">
-            {PROJECT_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                  selectedCategory === cat
-                    ? 'bg-[#211B63] text-[#D6B66B] shadow-md'
-                    : 'bg-white text-[#25243A] border border-[#211B63]/10 hover:border-[#B58A38]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Project Cards */}
           {filtered.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-[#211B63]/10">
-              <p className="text-[#74758A]">No demonstration projects in this category yet.</p>
+            <div className="bg-white rounded-3xl p-12 text-center border border-[#1E3A5F]/10 shadow-sm space-y-3">
+              <p className="text-base font-semibold text-[#152C4E]">
+                No demonstration projects match your current filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('All');
+                  setSearchQuery('');
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#152C4E] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+              >
+                Show All Projects
+              </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
               {filtered.map((project, idx) => (
                 <Reveal key={project.id} delay={idx * 60}>
-                  <article className="group h-full bg-white rounded-2xl overflow-hidden border border-[#211B63]/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-                    <div className="relative h-56 overflow-hidden bg-[#171345]">
+                  <article className="group h-full bg-white rounded-2xl overflow-hidden border border-[#1E3A5F]/10 shadow-soft hover:shadow-lift hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div className="relative h-56 overflow-hidden bg-[#0F213B]">
                       <img
                         src={project.image}
                         alt={project.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#171345]/80 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F213B]/85 via-transparent to-transparent" />
                       <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
-                        <span className="px-2.5 py-1 rounded-md bg-[#171345]/90 text-[#D6B66B] text-[11px] font-bold">
+                        <span className="px-3 py-1 rounded-full bg-[#0F213B]/90 text-[#DEC078] text-[11px] font-bold">
                           {project.category}
                         </span>
                         {websiteSettings.showDemoBadges && (
-                          <span className="px-2.5 py-1 rounded-md bg-[#B58A38] text-white text-[11px] font-bold uppercase tracking-wider">
+                          <span className="px-3 py-1 rounded-full bg-[#C59B3D] text-[#0F213B] text-[11px] font-bold uppercase tracking-wider">
                             Demonstration
                           </span>
                         )}
@@ -145,16 +161,16 @@ export function ProjectsPage({ navigate }) {
 
                     <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
                       <div className="space-y-3">
-                        <h2 className="font-display text-lg font-bold text-[#171345] group-hover:text-[#B58A38] transition-colors">
+                        <h2 className="font-display text-lg font-bold text-[#152C4E] group-hover:text-[#B58A38] transition-colors">
                           {project.title}
                         </h2>
-                        <p className="text-sm text-[#74758A] leading-relaxed">{project.summary}</p>
+                        <p className="text-sm text-[#64748B] leading-relaxed">{project.summary}</p>
                         {project.scope && project.scope.length > 0 && (
                           <div className="flex flex-wrap gap-1.5 pt-1">
                             {project.scope.map((tag, i) => (
                               <span
                                 key={i}
-                                className="px-2.5 py-1 rounded-lg bg-[#F7F8FC] border border-[#211B63]/10 text-[11px] font-medium text-[#25243A]"
+                                className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#1E3A5F]/10 text-[11px] font-medium text-[#1E293B]"
                               >
                                 {tag}
                               </span>
@@ -163,11 +179,11 @@ export function ProjectsPage({ navigate }) {
                         )}
                       </div>
 
-                      <div className="pt-4 border-t border-[#211B63]/10 flex items-center justify-between gap-3">
+                      <div className="pt-4 border-t border-[#1E3A5F]/10 flex items-center justify-between gap-3">
                         <button
                           type="button"
                           onClick={() => openInquiryModal(project)}
-                          className="inline-flex items-center gap-2 text-sm font-bold text-[#211B63] hover:text-[#B58A38] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 text-sm font-bold text-[#152C4E] hover:text-[#B58A38] transition-colors cursor-pointer"
                         >
                           <span>Inquire Similar Scope</span>
                           <Icon name="arrowRight" className="w-4 h-4" />
@@ -181,9 +197,9 @@ export function ProjectsPage({ navigate }) {
           )}
 
           {/* Bottom CTA */}
-          <div className="rounded-3xl bg-[#171345] text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="rounded-3xl bg-night text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border border-[#C59B3D]/25 shadow-lift">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#D6B66B]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#DEC078]">
                 Start a Conversation
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold">
@@ -196,7 +212,7 @@ export function ProjectsPage({ navigate }) {
             <button
               type="button"
               onClick={() => navigate('/contact')}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#B58A38] hover:bg-[#D6B66B] text-white hover:text-[#171345] font-bold text-sm transition-all shrink-0 cursor-pointer"
+              className={`${btn.primary} shrink-0`}
             >
               <span>Discuss Your Project</span>
               <Icon name="arrowRight" className="w-4 h-4" />

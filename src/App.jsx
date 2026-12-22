@@ -9,6 +9,7 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ProjectsPage } from './pages/ProjectsPage';
+import { ClientsPage } from './pages/ClientsPage';
 import { TenderingPage } from './pages/TenderingPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
@@ -72,6 +73,8 @@ function AppRoutes() {
         return <ServicesPage navigate={navigate} />;
       case '/projects':
         return <ProjectsPage navigate={navigate} />;
+      case '/clients':
+        return <ClientsPage navigate={navigate} />;
       case '/tendering-consultancy':
         return <TenderingPage navigate={navigate} />;
       case '/contact':
@@ -80,27 +83,27 @@ function AppRoutes() {
         // Friendly 404 fallback that preserves URL & offers clean navigation
         return (
           <section className="py-24 px-4 text-center max-w-2xl mx-auto space-y-6">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#B58A38]/15 text-[#B58A38] text-xs font-bold uppercase tracking-wider">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#C59B3D]/15 text-[#B58A38] text-xs font-bold uppercase tracking-wider">
               Page Not Found
             </span>
-            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#171345]">
+            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#152C4E]">
               The requested route could not be found
             </h1>
-            <p className="text-[#74758A] text-sm sm:text-base">
+            <p className="text-[#64748B] text-sm sm:text-base">
               Return to the SBN INFRA &amp; SERVICES PRIVATE LIMITED homepage or explore our services.
             </p>
             <div className="flex justify-center gap-3">
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="px-6 py-3 rounded-xl bg-[#211B63] text-white text-sm font-bold cursor-pointer"
+                className="px-6 py-3 rounded-full bg-[#152C4E] text-white text-sm font-bold cursor-pointer hover:bg-[#1E3A5F] transition-colors"
               >
                 Go to Homepage
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/services')}
-                className="px-6 py-3 rounded-xl border border-[#211B63]/20 text-[#211B63] text-sm font-bold cursor-pointer"
+                className="px-6 py-3 rounded-full border border-[#1E3A5F]/20 text-[#152C4E] text-sm font-bold cursor-pointer hover:border-[#C59B3D]"
               >
                 Explore Services
               </button>
@@ -111,9 +114,10 @@ function AppRoutes() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F8FC]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
       <Toast />
       {!isAdminRoute && <Header currentPath={currentPath} navigate={navigate} />}
+      {!isAdminRoute && <div className="h-[72px] shrink-0" aria-hidden="true" />}
       <main className="flex-1">{renderPublicPage()}</main>
       {!isAdminRoute && <Footer navigate={navigate} />}
       <FloatingActions />

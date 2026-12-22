@@ -2,6 +2,7 @@ import React from 'react';
 import { useStore } from '../context/StoreContext';
 import { Icon } from '../components/Icons';
 import { Reveal } from '../components/Reveal';
+import { btn, PageHero } from '../components/UiKit';
 
 export function AboutPage({ navigate }) {
   const { data } = useStore();
@@ -9,26 +10,12 @@ export function AboutPage({ navigate }) {
 
   return (
     <div>
-      {/* Page Hero Header */}
-      <section className="bg-gradient-to-br from-[#152C4E] via-[#1E3A5F] to-[#264B7A] text-white py-16 lg:py-20 relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(circle at 80% 30%, rgba(222,192,120,0.4), transparent 50%)',
-          }}
-        />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DEC078]">
-            <span>Corporate Profile</span>
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold max-w-3xl leading-tight">
-            About {companyProfile.name}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-base sm:text-lg leading-relaxed">
-            Dedicated civil infrastructure execution, construction coordination, government tendering, and project management advisory.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Corporate Profile"
+        title={`About ${companyProfile.name}`}
+        text="Dedicated civil infrastructure execution, construction coordination, government tendering, and project management advisory."
+        image={aboutContent.heroImage}
+      />
 
       {/* Company Introduction & Background */}
       <section className="py-16 lg:py-24 bg-white">
@@ -204,7 +191,7 @@ export function AboutPage({ navigate }) {
             <button
               type="button"
               onClick={() => navigate('/contact')}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#C59B3D] hover:bg-[#152C4E] text-white font-semibold transition-all shadow-lg cursor-pointer"
+              className={btn.primary}
             >
               <span>Connect With Our Leadership &amp; Team</span>
               <Icon name="arrowRight" className="w-4 h-4" />

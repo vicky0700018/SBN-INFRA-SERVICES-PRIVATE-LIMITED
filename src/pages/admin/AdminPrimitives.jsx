@@ -1,36 +1,56 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Icon } from '../../components/Icons';
 
-export function ConfirmDialog({ open, title, message, confirmLabel = 'Delete', onConfirm, onCancel }) {
+export function ConfirmDialog({
+  open,
+  title,
+  message,
+  confirmLabel = 'Delete',
+  onConfirm,
+  onCancel,
+}) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onCancel();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onCancel]);
+
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-[90] bg-[#0F213B]/65 backdrop-blur-sm flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
+      onClick={onCancel}
     >
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#211B63]/15 space-y-4 animate-fade-in">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-lift border border-slate-200 space-y-5 animate-fade-in"
+      >
+        <div className="flex items-start gap-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0">
             <Icon name="trash" className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-display text-lg font-bold text-[#171345]">{title}</h3>
-            <p className="text-sm text-[#74758A] mt-1 leading-relaxed">{message}</p>
+            <h3 className="font-display text-lg font-bold text-[#0F213B]">{title}</h3>
+            <p className="text-sm text-[#64748B] mt-1 leading-relaxed">{message}</p>
           </div>
         </div>
-        <div className="flex justify-end gap-3 pt-2">
+        <div className="flex justify-end gap-2.5 pt-2">
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 rounded-xl border border-[#211B63]/20 text-sm font-semibold text-[#25243A] hover:bg-[#F7F8FC] cursor-pointer"
+            className="px-5 py-2.5 rounded-full border border-slate-200 text-sm font-bold text-[#1E293B] hover:bg-slate-50 transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold cursor-pointer"
+            className="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-sm transition-colors cursor-pointer"
           >
             {confirmLabel}
           </button>
@@ -41,23 +61,36 @@ export function ConfirmDialog({ open, title, message, confirmLabel = 'Delete', o
 }
 
 export function AdminModal({ open, title, onClose, children }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-[80] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-[80] bg-[#0F213B]/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
+      onClick={onClose}
     >
-      <div className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-[#211B63]/15 space-y-5 my-8 animate-fade-in max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#211B63]/10">
-          <h3 className="font-display text-lg sm:text-xl font-bold text-[#171345]">{title}</h3>
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-lift border border-slate-200 space-y-5 my-8 animate-fade-in max-h-[90vh] overflow-y-auto"
+      >
+        <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-200">
+          <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#0F213B]">{title}</h3>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-[#74758A] hover:bg-[#F7F8FC] hover:text-[#171345] cursor-pointer"
+            className="h-9 w-9 rounded-full border border-slate-200 text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F213B] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close modal"
           >
-            <Icon name="close" className="w-5 h-5" />
+            <Icon name="close" className="w-4 h-4" />
           </button>
         </div>
         {children}
@@ -73,9 +106,9 @@ export function ActionButtons({ onView, onEdit, onDelete }) {
         <button
           type="button"
           onClick={onView}
-          title="View"
+          title="View details"
           aria-label="View item"
-          className="p-2 rounded-lg bg-[#F7F8FC] hover:bg-[#211B63] text-[#211B63] hover:text-white transition-colors cursor-pointer"
+          className="h-8 w-8 rounded-full bg-slate-100 hover:bg-[#152C4E] text-[#152C4E] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <Icon name="eye" className="w-4 h-4" />
         </button>
@@ -86,7 +119,7 @@ export function ActionButtons({ onView, onEdit, onDelete }) {
           onClick={onEdit}
           title="Edit"
           aria-label="Edit item"
-          className="p-2 rounded-lg bg-amber-50 hover:bg-[#B58A38] text-[#B58A38] hover:text-white transition-colors cursor-pointer"
+          className="h-8 w-8 rounded-full bg-amber-50 hover:bg-[#C59B3D] text-[#B58A38] hover:text-[#0F213B] flex items-center justify-center transition-colors cursor-pointer"
         >
           <Icon name="pencil" className="w-4 h-4" />
         </button>
@@ -97,7 +130,7 @@ export function ActionButtons({ onView, onEdit, onDelete }) {
           onClick={onDelete}
           title="Delete"
           aria-label="Delete item"
-          className="p-2 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white transition-colors cursor-pointer"
+          className="h-8 w-8 rounded-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <Icon name="trash" className="w-4 h-4" />
         </button>

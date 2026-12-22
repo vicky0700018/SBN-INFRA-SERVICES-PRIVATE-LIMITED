@@ -5,6 +5,7 @@ export const PUBLIC_NAV_ITEMS = [
   { label: 'About Us', path: '/about' },
   { label: 'Our Services', path: '/services' },
   { label: 'Projects', path: '/projects' },
+  { label: 'Our Clients', path: '/clients' },
   { label: 'Tendering & Consultancy', path: '/tendering-consultancy' },
   { label: 'Contact Us', path: '/contact' },
 ];

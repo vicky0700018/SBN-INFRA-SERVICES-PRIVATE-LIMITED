@@ -615,6 +615,93 @@ export const INITIAL_STATE = {
     },
   ],
 
+  clients: [
+    {
+      id: 'cli-1',
+      name: 'Public Works & Civic Contractors Network',
+      initials: 'PW',
+      sector: 'Government & Public Sector',
+      location: 'Jalgaon & North Maharashtra (Demonstration Entry)',
+      engagement: 'PWD Registration & Online Tendering',
+      status: 'Active Partner',
+      since: '2026',
+      isDemo: true,
+      summary:
+        'Representative engagement supporting Class-registered civil contractors with PWD enrollment renewals, NIT compliance dossiers, and timely e-tender submissions.',
+      deliverables: ['PWD Class Compliance', 'DSC Bid Submission', 'Pre-Bid Scrutiny'],
+    },
+    {
+      id: 'cli-2',
+      name: 'Khandesh Highway & Arterial Infra Partners',
+      initials: 'KH',
+      sector: 'Infrastructure & Highways',
+      location: 'Maharashtra Corridor (Demonstration Entry)',
+      engagement: 'Project Management & BOQ Advisory',
+      status: 'Ongoing Engagement',
+      since: '2026',
+      isDemo: true,
+      summary:
+        'Representative collaboration covering highway corridor scheduling, work breakdown planning, measurement book reviews, and multi-agency site coordination.',
+      deliverables: ['Schedule Controls', 'RA Bill Verification', 'Site MIS Reporting'],
+    },
+    {
+      id: 'cli-3',
+      name: 'Gurudatta Commercial & Urban Developers',
+      initials: 'GC',
+      sector: 'Commercial & Real Estate',
+      location: 'Jalgaon Urban Zone (Demonstration Entry)',
+      engagement: 'Construction Management & Supervision',
+      status: 'Active Partner',
+      since: '2026',
+      isDemo: true,
+      summary:
+        'Representative commercial building client supported on RCC execution tracking, safety compliance audits, vendor scheduling, and handover readiness.',
+      deliverables: ['Quality Assurance Logs', 'Vendor Scheduling', 'MEP Coordination'],
+    },
+    {
+      id: 'cli-4',
+      name: 'Regional Civic & Institutional Trust',
+      initials: 'RC',
+      sector: 'Institutional & Civic',
+      location: 'District Jalgaon (Demonstration Entry)',
+      engagement: 'Technical & Administrative Consultancy',
+      status: 'Completed Mandate',
+      since: '2026',
+      isDemo: true,
+      summary:
+        'Representative institutional client assisted with feasibility assessments, schedule-of-rates estimation, tender packaging, and administrative record management.',
+      deliverables: ['BOQ Costing', 'Tender Packaging', 'Compliance Filing'],
+    },
+    {
+      id: 'cli-5',
+      name: 'Deccan Industrial & Logistics Warehousing',
+      initials: 'DI',
+      sector: 'Industrial & Logistics',
+      location: 'MIDC Industrial Belt (Demonstration Entry)',
+      engagement: 'Civil Construction & Procurement',
+      status: 'Ongoing Engagement',
+      since: '2026',
+      isDemo: true,
+      summary:
+        'Representative industrial client partnered for structural steel bay coordination, heavy-duty civil apron planning, and competitive supplier procurement.',
+      deliverables: ['RFQ Evaluation', 'Steel Bay Coordination', 'Material Benchmarking'],
+    },
+    {
+      id: 'cli-6',
+      name: 'GeM & E-Procurement Enterprise Vendors',
+      initials: 'GE',
+      sector: 'Digital Procurement & Supply',
+      location: 'Pan-Maharashtra (Demonstration Entry)',
+      engagement: 'GeM Onboarding & Reverse Auctions',
+      status: 'Active Partner',
+      since: '2026',
+      isDemo: true,
+      summary:
+        'Representative supplier group supported with Government e-Marketplace (GeM) catalog alignment, OEM/reseller verification, and compliant bid execution.',
+      deliverables: ['GeM Seller Setup', 'Catalog Mapping', 'RA Bid Support'],
+    },
+  ],
+
   gallery: [
     {
       id: 'gal-1',
@@ -742,6 +829,12 @@ export const INITIAL_STATE = {
       description:
         'Demonstration showcase of civil infrastructure, commercial construction, building development, and project management capabilities.',
       keywords: 'Infrastructure Projects Showcase, Civil Construction Maharashtra, Building Development',
+    },
+    '/clients': {
+      title: 'Our Clients | SBN INFRA & SERVICES PRIVATE LIMITED',
+      description:
+        'Explore sectors and representative client partnerships served by SBN INFRA & SERVICES PRIVATE LIMITED across civil infrastructure, construction, and government tendering.',
+      keywords: 'SBN Infra Clients, Infrastructure Partners Maharashtra, PWD Consultancy Clients',
     },
     '/tendering-consultancy': {
       title: 'Tendering & Consultancy | SBN INFRA & SERVICES PRIVATE LIMITED',

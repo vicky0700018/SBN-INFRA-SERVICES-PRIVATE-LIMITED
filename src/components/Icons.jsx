@@ -61,14 +61,14 @@ export function SbnLogo({ variant = 'light', className = '' }) {
       <div className="leading-tight text-left">
         <div
           className={`font-display font-extrabold tracking-wide text-base sm:text-lg ${
-            isDarkBg ? 'text-white' : 'text-[#1E3A5F]'
+            isDarkBg ? 'text-white' : 'text-[#0F213B]'
           }`}
         >
-          SBN <span className="text-[#DEC078]">INFRA</span>
+          SBN <span className={isDarkBg ? 'text-[#DEC078]' : 'text-[#B58A38]'}>INFRA</span>
         </div>
         <div
-          className={`text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase ${
-            isDarkBg ? 'text-white/75' : 'text-[#64748B]'
+          className={`text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase ${
+            isDarkBg ? 'text-white/80' : 'text-[#334155]'
           }`}
         >
           &amp; Services Pvt. Ltd.
@@ -113,6 +113,12 @@ export function Icon({ name, className = 'w-5 h-5' }) {
       return (
         <svg {...props}>
           <path d="M6 9l6 6 6-6" />
+        </svg>
+      );
+    case 'filter':
+      return (
+        <svg {...props}>
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
         </svg>
       );
     case 'chevronRight':
@@ -341,6 +347,13 @@ export function Icon({ name, className = 'w-5 h-5' }) {
       return (
         <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+        </svg>
+      );
+    case 'award':
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
         </svg>
       );
     default:

@@ -1,21 +1,46 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useStore } from '../context/StoreContext';
 import { Icon } from '../components/Icons';
 import { Reveal } from '../components/Reveal';
+import { CategoryFilterBar } from '../components/CategoryFilterBar';
+import { btn, PageHero } from '../components/UiKit';
 
 export function ServicesPage({ navigate }) {
   const { data, addInquiry, showToast } = useStore();
   const { services, websiteSettings } = data;
   const [activeCategory, setActiveCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
   const [inquiryService, setInquiryService] = useState(null);
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [submittedNotice, setSubmittedNotice] = useState('');
 
-  const categories = ['All', ...Array.from(new Set(services.map((s) => s.category)))];
-  const filteredServices =
-    activeCategory === 'All'
-      ? services
-      : services.filter((s) => s.category === activeCategory);
+  const { categories, categoryCounts } = useMemo(() => {
+    const unique = [];
+    const counts = {};
+    for (const s of services) {
+      if (!counts[s.category]) {
+        unique.push(s.category);
+        counts[s.category] = 0;
+      }
+      counts[s.category] += 1;
+    }
+    return { categories: unique, categoryCounts: counts };
+  }, [services]);
+
+  const filteredServices = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return services.filter((s) => {
+      const matchesCategory = activeCategory === 'All' || s.category === activeCategory;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
+        s.title.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q) ||
+        (s.shortSummary || '').toLowerCase().includes(q) ||
+        (s.description || '').toLowerCase().includes(q)
+      );
+    });
+  }, [services, activeCategory, searchQuery]);
 
   const handleOpenInquiry = (srv) => {
     setInquiryService(srv);
@@ -44,58 +69,60 @@ export function ServicesPage({ navigate }) {
 
   return (
     <div>
-      {/* Header Banner */}
-      <section className="bg-[#171345] text-white py-16 lg:py-20 relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(181,138,56,0.45), transparent 55%)',
-          }}
-        />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#D6B66B]">
-            Comprehensive Capabilities
-          </span>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold max-w-3xl">
-            Our Infrastructure, Construction &amp; Consultancy Services
-          </h1>
-          <p className="text-white/80 max-w-2xl text-base sm:text-lg leading-relaxed">
-            From physical civil construction and site project management to PWD contractor registrations, online tendering, GeM portal support, and corporate advisory.
-          </p>
+      <PageHero
+        eyebrow="Comprehensive Capabilities"
+        title="Our Infrastructure, Construction & Consultancy Services"
+        text="From physical civil construction and site project management to PWD contractor registrations, online tendering, GeM portal support, and corporate advisory."
+        image="/images/service-construction-1.png"
+      />
+
+      {/* Category Filter + Search Bar */}
+      <section className="py-8 bg-[#F8FAFC] border-b border-[#1E3A5F]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <CategoryFilterBar
+            allLabel="ALL SERVICES"
+            categories={categories}
+            counts={categoryCounts}
+            totalCount={services.length}
+            activeCategory={activeCategory}
+            onSelectCategory={setActiveCategory}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            searchPlaceholder="Search services..."
+            filteredCount={filteredServices.length}
+            visibleCount={3}
+          />
         </div>
       </section>
 
-      {/* Category Filter Bar */}
-      <div className="bg-white border-b border-[#211B63]/10 sticky top-[68px] z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center gap-2 overflow-x-auto">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                activeCategory === cat
-                  ? 'bg-[#211B63] text-[#D6B66B] shadow-sm'
-                  : 'bg-[#F7F8FC] text-[#25243A] hover:bg-[#211B63]/10'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Alternating Detailed Service Layouts */}
-      <section className="py-14 lg:py-20 bg-[#F7F8FC]">
+      <section className="py-12 lg:py-16 bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {filteredServices.map((srv, idx) => {
+          {filteredServices.length === 0 ? (
+            <div className="rounded-3xl bg-white p-12 text-center border border-[#1E3A5F]/10 shadow-sm space-y-3">
+              <p className="text-base font-semibold text-[#152C4E]">
+                No services match your current filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveCategory('All');
+                  setSearchQuery('');
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#152C4E] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+              >
+                Show All Services
+              </button>
+            </div>
+          ) : (
+            filteredServices.map((srv, idx) => {
             const isEven = idx % 2 === 0;
             const isNavyHighlight = idx % 4 === 2;
 
             if (isNavyHighlight) {
               return (
                 <Reveal key={srv.id}>
-                  <article className="rounded-3xl overflow-hidden bg-[#171345] text-white shadow-xl border border-[#B58A38]/30">
+                  <article className="rounded-3xl overflow-hidden bg-[#152C4E] text-white shadow-xl border border-[#C59B3D]/30">
                     <div className="grid grid-cols-1 lg:grid-cols-12">
                       <div className="lg:col-span-5 relative min-h-[280px]">
                         <img
@@ -103,14 +130,14 @@ export function ServicesPage({ navigate }) {
                           alt={srv.title}
                           className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#171345]/40 hidden lg:block" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#152C4E]/40 hidden lg:block" />
                       </div>
                       <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 space-y-6">
                         <div className="flex flex-wrap items-center gap-3">
-                          <span className="px-3 py-1 rounded-full bg-[#B58A38] text-white text-xs font-bold uppercase tracking-wider">
+                          <span className="px-3 py-1 rounded-full bg-[#C59B3D] text-white text-xs font-bold uppercase tracking-wider">
                             {srv.category}
                           </span>
-                          <span className="text-xs text-[#D6B66B] font-semibold">
+                          <span className="text-xs text-[#DEC078] font-semibold">
                             Service #{String(idx + 1).padStart(2, '0')}
                           </span>
                         </div>
@@ -122,26 +149,26 @@ export function ServicesPage({ navigate }) {
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
                           <div>
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#D6B66B] mb-3">
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#DEC078] mb-3">
                               Key Features
                             </h3>
                             <ul className="space-y-2 text-sm text-white/85">
                               {(srv.features || []).map((f, i) => (
                                 <li key={i} className="flex items-start gap-2">
-                                  <Icon name="check" className="w-4 h-4 text-[#D6B66B] shrink-0 mt-0.5" />
+                                  <Icon name="check" className="w-4 h-4 text-[#DEC078] shrink-0 mt-0.5" />
                                   <span>{f}</span>
                                 </li>
                               ))}
                             </ul>
                           </div>
                           <div>
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#D6B66B] mb-3">
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#DEC078] mb-3">
                               Client Benefits
                             </h3>
                             <ul className="space-y-2 text-sm text-white/85">
                               {(srv.benefits || []).map((b, i) => (
                                 <li key={i} className="flex items-start gap-2">
-                                  <Icon name="checkCircle" className="w-4 h-4 text-[#D6B66B] shrink-0 mt-0.5" />
+                                  <Icon name="checkCircle" className="w-4 h-4 text-[#DEC078] shrink-0 mt-0.5" />
                                   <span>{b}</span>
                                 </li>
                               ))}
@@ -152,7 +179,7 @@ export function ServicesPage({ navigate }) {
                           <button
                             type="button"
                             onClick={() => handleOpenInquiry(srv)}
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#B58A38] hover:bg-[#D6B66B] text-white hover:text-[#171345] font-semibold text-sm transition-all cursor-pointer"
+                            className={btn.primary}
                           >
                             <span>Inquire About This Service</span>
                             <Icon name="arrowRight" className="w-4 h-4" />
@@ -167,7 +194,7 @@ export function ServicesPage({ navigate }) {
 
             return (
               <Reveal key={srv.id}>
-                <article className="rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-lg transition-shadow border border-[#211B63]/10">
+                <article className="rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-lg transition-shadow border border-[#1E3A5F]/10">
                   <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                     <div
                       className={`lg:col-span-5 relative min-h-[280px] ${
@@ -196,46 +223,46 @@ export function ServicesPage({ navigate }) {
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#211B63]/5 border border-[#211B63]/15 text-[#211B63] text-xs font-bold uppercase tracking-wider">
-                          <Icon name={srv.icon || 'building'} className="w-3.5 h-3.5 text-[#B58A38]" />
+                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E3A5F]/5 border border-[#1E3A5F]/15 text-[#1E3A5F] text-xs font-bold uppercase tracking-wider">
+                          <Icon name={srv.icon || 'building'} className="w-3.5 h-3.5 text-[#C59B3D]" />
                           <span>{srv.category}</span>
                         </span>
-                        <span className="font-mono text-xs text-[#74758A]">
+                        <span className="font-mono text-xs text-[#64748B]">
                           #{String(idx + 1).padStart(2, '0')}
                         </span>
                       </div>
 
-                      <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#171345]">
+                      <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#152C4E]">
                         {srv.title}
                       </h2>
 
-                      <p className="text-[#74758A] leading-relaxed text-sm sm:text-base">
+                      <p className="text-[#64748B] leading-relaxed text-sm sm:text-base">
                         {srv.description}
                       </p>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-                        <div className="p-4 rounded-2xl bg-[#F7F8FC] border border-[#211B63]/10">
-                          <h3 className="text-xs font-bold uppercase tracking-wider text-[#211B63] mb-3">
+                        <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#1E3A5F]/10">
+                          <h3 className="text-xs font-bold uppercase tracking-wider text-[#1E3A5F] mb-3">
                             Key Features
                           </h3>
-                          <ul className="space-y-2 text-xs sm:text-sm text-[#25243A]">
+                          <ul className="space-y-2 text-xs sm:text-sm text-[#1E293B]">
                             {(srv.features || []).map((f, i) => (
                               <li key={i} className="flex items-start gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#B58A38] mt-1.5 shrink-0" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#C59B3D] mt-1.5 shrink-0" />
                                 <span>{f}</span>
                               </li>
                             ))}
                           </ul>
                         </div>
 
-                        <div className="p-4 rounded-2xl bg-[#F7F8FC] border border-[#211B63]/10">
-                          <h3 className="text-xs font-bold uppercase tracking-wider text-[#B58A38] mb-3">
+                        <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#1E3A5F]/10">
+                          <h3 className="text-xs font-bold uppercase tracking-wider text-[#C59B3D] mb-3">
                             Key Benefits
                           </h3>
-                          <ul className="space-y-2 text-xs sm:text-sm text-[#25243A]">
+                          <ul className="space-y-2 text-xs sm:text-sm text-[#1E293B]">
                             {(srv.benefits || []).map((b, i) => (
                               <li key={i} className="flex items-start gap-2">
-                                <Icon name="check" className="w-4 h-4 text-[#211B63] shrink-0 mt-0.5" />
+                                <Icon name="check" className="w-4 h-4 text-[#1E3A5F] shrink-0 mt-0.5" />
                                 <span>{b}</span>
                               </li>
                             ))}
@@ -247,7 +274,7 @@ export function ServicesPage({ navigate }) {
                         <button
                           type="button"
                           onClick={() => handleOpenInquiry(srv)}
-                          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#211B63] hover:bg-[#B58A38] text-white font-semibold text-sm transition-all shadow-md cursor-pointer"
+                          className={btn.navy}
                         >
                           <span>Request Consultation</span>
                           <Icon name="arrowRight" className="w-4 h-4" />
@@ -255,7 +282,7 @@ export function ServicesPage({ navigate }) {
                         <button
                           type="button"
                           onClick={() => navigate('/tendering-consultancy')}
-                          className="text-sm font-semibold text-[#74758A] hover:text-[#211B63] transition-colors cursor-pointer"
+                          className="text-sm font-semibold text-[#64748B] hover:text-[#152C4E] transition-colors cursor-pointer"
                         >
                           Explore Tendering Desk &rarr;
                         </button>
@@ -265,7 +292,8 @@ export function ServicesPage({ navigate }) {
                 </article>
               </Reveal>
             );
-          })}
+          })
+          )}
         </div>
       </section>
 

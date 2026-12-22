@@ -65,41 +65,41 @@ export function DirectorsModule() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#171345]">Directors Management</h2>
-          <p className="text-xs sm:text-sm text-[#74758A]">
+          <h2 className="font-display text-xl font-bold text-[#0F213B]">Directors Management</h2>
+          <p className="text-xs sm:text-sm text-[#64748B]">
             Manage board leadership records displayed on the About Us page.
           </p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#211B63] hover:bg-[#B58A38] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer self-start"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#152C4E] hover:bg-[#B58A38] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer self-start"
         >
           <Icon name="plus" className="w-4 h-4" />
           <span>Add Director</span>
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#211B63]/10 overflow-x-auto shadow-sm">
+      <div className="bg-white rounded-2xl border border-[#152C4E]/10 overflow-x-auto shadow-sm">
         <table className="w-full text-left border-collapse min-w-[600px]">
           <thead>
-            <tr className="bg-[#F7F8FC] border-b border-[#211B63]/10 text-xs font-bold uppercase tracking-wider text-[#74758A]">
+            <tr className="bg-[#F8FAFC] border-b border-[#152C4E]/10 text-xs font-bold uppercase tracking-wider text-[#64748B]">
               <th className="py-3.5 px-5">Name</th>
               <th className="py-3.5 px-5">Designation</th>
               <th className="py-3.5 px-5">Focus Area</th>
               <th className="py-3.5 px-5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#211B63]/10 text-sm">
+          <tbody className="divide-y divide-[#152C4E]/10 text-sm">
             {data.directors.map((dir) => (
-              <tr key={dir.id} className="hover:bg-[#F7F8FC]/60">
-                <td className="py-4 px-5 font-bold text-[#171345]">{dir.name}</td>
+              <tr key={dir.id} className="hover:bg-[#F8FAFC]/60">
+                <td className="py-4 px-5 font-bold text-[#0F213B]">{dir.name}</td>
                 <td className="py-4 px-5">
                   <span className="px-2.5 py-1 rounded-full bg-[#B58A38]/15 text-[#B58A38] text-xs font-bold">
                     {dir.designation}
                   </span>
                 </td>
-                <td className="py-4 px-5 text-[#74758A]">{dir.focusArea}</td>
+                <td className="py-4 px-5 text-[#64748B]">{dir.focusArea}</td>
                 <td className="py-4 px-5 text-right">
                   <ActionButtons
                     onView={() => openView(dir)}
@@ -126,10 +126,10 @@ export function DirectorsModule() {
       >
         {modalMode === 'view' && selected ? (
           <div className="space-y-3 text-sm">
-            <p><strong className="text-[#171345]">Name:</strong> {selected.name}</p>
-            <p><strong className="text-[#171345]">Designation:</strong> {selected.designation}</p>
-            <p><strong className="text-[#171345]">Focus Area:</strong> {selected.focusArea}</p>
-            <p className="text-[#74758A] leading-relaxed">{selected.overview}</p>
+            <p><strong className="text-[#0F213B]">Name:</strong> {selected.name}</p>
+            <p><strong className="text-[#0F213B]">Designation:</strong> {selected.designation}</p>
+            <p><strong className="text-[#0F213B]">Focus Area:</strong> {selected.focusArea}</p>
+            <p className="text-[#64748B] leading-relaxed">{selected.overview}</p>
           </div>
         ) : (
           <form onSubmit={handleSave} className="space-y-4">
@@ -141,7 +141,7 @@ export function DirectorsModule() {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
                 />
               </div>
               <div>
@@ -150,7 +150,7 @@ export function DirectorsModule() {
                   type="text"
                   value={form.designation}
                   onChange={(e) => setForm({ ...form, designation: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
                 />
               </div>
             </div>
@@ -160,7 +160,7 @@ export function DirectorsModule() {
                 type="text"
                 value={form.focusArea}
                 onChange={(e) => setForm({ ...form, focusArea: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
               />
             </div>
             <div>
@@ -169,20 +169,20 @@ export function DirectorsModule() {
                 rows={3}
                 value={form.overview}
                 onChange={(e) => setForm({ ...form, overview: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
               />
             </div>
             <div className="flex justify-end gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setModalMode(null)}
-                className="px-4 py-2 rounded-xl border border-[#211B63]/20 text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#152C4E]/20 text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#211B63] text-white text-sm font-semibold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#152C4E] text-white text-sm font-semibold cursor-pointer"
               >
                 Save Director
               </button>
@@ -204,6 +204,7 @@ export function DirectorsModule() {
 
 export function ServicesCrudModule() {
   const { data, updateSection, showToast } = useStore();
+  const [search, setSearch] = useState('');
   const [modalMode, setModalMode] = useState(null);
   const [selected, setSelected] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -299,52 +300,74 @@ export function ServicesCrudModule() {
     setDeleteTarget(null);
   };
 
+  const filteredServices = data.services.filter((srv) => {
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      srv.title.toLowerCase().includes(q) ||
+      (srv.category || '').toLowerCase().includes(q) ||
+      (srv.shortSummary || '').toLowerCase().includes(q)
+    );
+  });
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#171345]">Services Management</h2>
-          <p className="text-xs sm:text-sm text-[#74758A]">
+          <h2 className="font-display text-xl font-extrabold text-[#0F213B]">Services Management</h2>
+          <p className="text-xs sm:text-sm text-[#64748B]">
             Create, inspect, edit, or delete services displayed across Home and Our Services pages.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#211B63] hover:bg-[#B58A38] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer self-start"
-        >
-          <Icon name="plus" className="w-4 h-4" />
-          <span>Add Service</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative">
+            <Icon name="search" className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search services..."
+              className="pl-9 pr-4 py-2 rounded-full border border-slate-200 text-xs sm:text-sm bg-white focus:border-[#C59B3D] focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#152C4E] hover:bg-[#C59B3D] text-white hover:text-[#0F213B] text-xs sm:text-sm font-bold shadow-soft transition-colors cursor-pointer"
+          >
+            <Icon name="plus" className="w-4 h-4" />
+            <span>Add Service</span>
+          </button>
+        </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#211B63]/10 overflow-x-auto shadow-sm">
+      <div className="bg-white rounded-3xl border border-slate-200/80 overflow-x-auto shadow-soft">
         <table className="w-full text-left border-collapse min-w-[700px]">
           <thead>
-            <tr className="bg-[#F7F8FC] border-b border-[#211B63]/10 text-xs font-bold uppercase tracking-wider text-[#74758A]">
+            <tr className="bg-[#F8FAFC] border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-[#64748B]">
               <th className="py-3.5 px-5">Service</th>
               <th className="py-3.5 px-5">Category</th>
               <th className="py-3.5 px-5">Homepage Core</th>
               <th className="py-3.5 px-5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#211B63]/10 text-sm">
-            {data.services.map((srv) => (
-              <tr key={srv.id} className="hover:bg-[#F7F8FC]/60">
+          <tbody className="divide-y divide-slate-100 text-sm">
+            {filteredServices.map((srv) => (
+              <tr key={srv.id} className="hover:bg-[#F8FAFC]/60">
                 <td className="py-3.5 px-5">
                   <div className="flex items-center gap-3">
                     <img
                       src={srv.image}
                       alt={srv.title}
-                      className="w-12 h-9 rounded-lg object-cover border border-[#211B63]/10 shrink-0"
+                      className="w-12 h-9 rounded-lg object-cover border border-[#152C4E]/10 shrink-0"
                     />
                     <div>
-                      <p className="font-bold text-[#171345]">{srv.title}</p>
-                      <p className="text-xs text-[#74758A] line-clamp-1 max-w-xs">{srv.shortSummary}</p>
+                      <p className="font-bold text-[#0F213B]">{srv.title}</p>
+                      <p className="text-xs text-[#64748B] line-clamp-1 max-w-xs">{srv.shortSummary}</p>
                     </div>
                   </div>
                 </td>
-                <td className="py-3.5 px-5 text-xs font-semibold text-[#211B63]">{srv.category}</td>
+                <td className="py-3.5 px-5 text-xs font-semibold text-[#152C4E]">{srv.category}</td>
                 <td className="py-3.5 px-5">
                   <span
                     className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
@@ -387,19 +410,19 @@ export function ServicesCrudModule() {
             />
             <div>
               <span className="text-xs font-bold uppercase text-[#B58A38]">{selected.category}</span>
-              <h4 className="font-display text-lg font-bold text-[#171345]">{selected.title}</h4>
+              <h4 className="font-display text-lg font-bold text-[#0F213B]">{selected.title}</h4>
             </div>
-            <p className="text-[#74758A] leading-relaxed">{selected.description}</p>
+            <p className="text-[#64748B] leading-relaxed">{selected.description}</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="p-3 rounded-xl bg-[#F7F8FC]">
-                <p className="text-xs font-bold text-[#171345] mb-1">Features</p>
-                <ul className="list-disc pl-4 text-xs text-[#74758A] space-y-1">
+              <div className="p-3 rounded-xl bg-[#F8FAFC]">
+                <p className="text-xs font-bold text-[#0F213B] mb-1">Features</p>
+                <ul className="list-disc pl-4 text-xs text-[#64748B] space-y-1">
                   {(selected.features || []).map((f, i) => <li key={i}>{f}</li>)}
                 </ul>
               </div>
-              <div className="p-3 rounded-xl bg-[#F7F8FC]">
-                <p className="text-xs font-bold text-[#171345] mb-1">Benefits</p>
-                <ul className="list-disc pl-4 text-xs text-[#74758A] space-y-1">
+              <div className="p-3 rounded-xl bg-[#F8FAFC]">
+                <p className="text-xs font-bold text-[#0F213B] mb-1">Benefits</p>
+                <ul className="list-disc pl-4 text-xs text-[#64748B] space-y-1">
                   {(selected.benefits || []).map((b, i) => <li key={i}>{b}</li>)}
                 </ul>
               </div>
@@ -415,7 +438,7 @@ export function ServicesCrudModule() {
                   required
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
                 />
               </div>
               <div>
@@ -425,7 +448,7 @@ export function ServicesCrudModule() {
                   required
                   value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
                 />
               </div>
             </div>
@@ -437,12 +460,12 @@ export function ServicesCrudModule() {
                   type="text"
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
                 />
                 <select
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm bg-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm bg-white"
                 >
                   {IMAGE_PRESETS.map((p) => (
                     <option key={p.url + p.label} value={p.url}>
@@ -459,7 +482,7 @@ export function ServicesCrudModule() {
                 type="text"
                 value={form.shortSummary}
                 onChange={(e) => setForm({ ...form, shortSummary: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
               />
             </div>
 
@@ -469,7 +492,7 @@ export function ServicesCrudModule() {
                 rows={3}
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
               />
             </div>
 
@@ -480,7 +503,7 @@ export function ServicesCrudModule() {
                   rows={3}
                   value={form.featuresText}
                   onChange={(e) => setForm({ ...form, featuresText: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-xs"
                 />
               </div>
               <div>
@@ -489,12 +512,12 @@ export function ServicesCrudModule() {
                   rows={3}
                   value={form.benefitsText}
                   onChange={(e) => setForm({ ...form, benefitsText: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-xs"
                 />
               </div>
             </div>
 
-            <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#171345] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F213B] cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.isCore}
@@ -508,13 +531,13 @@ export function ServicesCrudModule() {
               <button
                 type="button"
                 onClick={() => setModalMode(null)}
-                className="px-4 py-2 rounded-xl border border-[#211B63]/20 text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#152C4E]/20 text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#211B63] text-white text-sm font-semibold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#152C4E] text-white text-sm font-semibold cursor-pointer"
               >
                 Save Service
               </button>
@@ -536,6 +559,7 @@ export function ServicesCrudModule() {
 
 export function ProjectsCrudModule() {
   const { data, updateSection, showToast } = useStore();
+  const [search, setSearch] = useState('');
   const [modalMode, setModalMode] = useState(null);
   const [selected, setSelected] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -610,52 +634,74 @@ export function ProjectsCrudModule() {
     setDeleteTarget(null);
   };
 
+  const filteredProjects = data.projects.filter((p) => {
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      p.title.toLowerCase().includes(q) ||
+      (p.category || '').toLowerCase().includes(q) ||
+      (p.location || '').toLowerCase().includes(q)
+    );
+  });
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#171345]">Projects Management</h2>
-          <p className="text-xs sm:text-sm text-[#74758A]">
+          <h2 className="font-display text-xl font-extrabold text-[#0F213B]">Projects Management</h2>
+          <p className="text-xs sm:text-sm text-[#64748B]">
             Manage demonstration project showcase cards on the Projects page.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#211B63] hover:bg-[#B58A38] text-white text-xs sm:text-sm font-bold cursor-pointer self-start"
-        >
-          <Icon name="plus" className="w-4 h-4" />
-          <span>Add Demo Project</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative">
+            <Icon name="search" className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search projects..."
+              className="pl-9 pr-4 py-2 rounded-full border border-slate-200 text-xs sm:text-sm bg-white focus:border-[#C59B3D] focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#152C4E] hover:bg-[#C59B3D] text-white hover:text-[#0F213B] text-xs sm:text-sm font-bold shadow-soft transition-colors cursor-pointer"
+          >
+            <Icon name="plus" className="w-4 h-4" />
+            <span>Add Demo Project</span>
+          </button>
+        </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#211B63]/10 overflow-x-auto shadow-sm">
+      <div className="bg-white rounded-3xl border border-slate-200/80 overflow-x-auto shadow-soft">
         <table className="w-full text-left border-collapse min-w-[680px]">
           <thead>
-            <tr className="bg-[#F7F8FC] border-b border-[#211B63]/10 text-xs font-bold uppercase tracking-wider text-[#74758A]">
+            <tr className="bg-[#F8FAFC] border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-[#64748B]">
               <th className="py-3.5 px-5">Project Showcase</th>
               <th className="py-3.5 px-5">Category</th>
               <th className="py-3.5 px-5">Label</th>
               <th className="py-3.5 px-5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#211B63]/10 text-sm">
-            {data.projects.map((p) => (
-              <tr key={p.id} className="hover:bg-[#F7F8FC]/60">
+          <tbody className="divide-y divide-slate-100 text-sm">
+            {filteredProjects.map((p) => (
+              <tr key={p.id} className="hover:bg-[#F8FAFC]/60">
                 <td className="py-3.5 px-5">
                   <div className="flex items-center gap-3">
                     <img
                       src={p.image}
                       alt={p.title}
-                      className="w-12 h-9 rounded-lg object-cover border border-[#211B63]/10 shrink-0"
+                      className="w-12 h-9 rounded-lg object-cover border border-[#152C4E]/10 shrink-0"
                     />
                     <div>
-                      <p className="font-bold text-[#171345]">{p.title}</p>
-                      <p className="text-xs text-[#74758A]">{p.location}</p>
+                      <p className="font-bold text-[#0F213B]">{p.title}</p>
+                      <p className="text-xs text-[#64748B]">{p.location}</p>
                     </div>
                   </div>
                 </td>
-                <td className="py-3.5 px-5 text-xs font-semibold text-[#211B63]">{p.category}</td>
+                <td className="py-3.5 px-5 text-xs font-semibold text-[#152C4E]">{p.category}</td>
                 <td className="py-3.5 px-5">
                   <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
                     Demonstration
@@ -688,9 +734,9 @@ export function ProjectsCrudModule() {
         {modalMode === 'view' && selected ? (
           <div className="space-y-4 text-sm">
             <img src={selected.image} alt={selected.title} className="w-full h-48 object-cover rounded-xl" />
-            <h4 className="font-display text-lg font-bold text-[#171345]">{selected.title}</h4>
+            <h4 className="font-display text-lg font-bold text-[#0F213B]">{selected.title}</h4>
             <p className="text-xs font-bold text-[#B58A38]">{selected.category} • {selected.location}</p>
-            <p className="text-[#74758A] leading-relaxed">{selected.summary}</p>
+            <p className="text-[#64748B] leading-relaxed">{selected.summary}</p>
           </div>
         ) : (
           <form onSubmit={handleSave} className="space-y-4">
@@ -701,7 +747,7 @@ export function ProjectsCrudModule() {
                 required
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -710,7 +756,7 @@ export function ProjectsCrudModule() {
                 <select
                   value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm bg-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm bg-white"
                 >
                   {[
                     'Infrastructure Projects',
@@ -730,7 +776,7 @@ export function ProjectsCrudModule() {
                   type="text"
                   value={form.location}
                   onChange={(e) => setForm({ ...form, location: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
                 />
               </div>
             </div>
@@ -741,12 +787,12 @@ export function ProjectsCrudModule() {
                   type="text"
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
                 />
                 <select
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm bg-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm bg-white"
                 >
                   {IMAGE_PRESETS.map((p) => (
                     <option key={p.url + p.label} value={p.url}>{p.label}</option>
@@ -760,7 +806,7 @@ export function ProjectsCrudModule() {
                 rows={3}
                 value={form.summary}
                 onChange={(e) => setForm({ ...form, summary: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
               />
             </div>
             <div>
@@ -769,14 +815,14 @@ export function ProjectsCrudModule() {
                 rows={2}
                 value={form.scopeText}
                 onChange={(e) => setForm({ ...form, scopeText: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-xs"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-xs"
               />
             </div>
             <div className="flex justify-end gap-3 pt-2">
-              <button type="button" onClick={() => setModalMode(null)} className="px-4 py-2 rounded-xl border border-[#211B63]/20 text-sm font-semibold cursor-pointer">
+              <button type="button" onClick={() => setModalMode(null)} className="px-4 py-2 rounded-xl border border-[#152C4E]/20 text-sm font-semibold cursor-pointer">
                 Cancel
               </button>
-              <button type="submit" className="px-5 py-2 rounded-xl bg-[#211B63] text-white text-sm font-semibold cursor-pointer">
+              <button type="submit" className="px-5 py-2 rounded-xl bg-[#152C4E] text-white text-sm font-semibold cursor-pointer">
                 Save Project
               </button>
             </div>
@@ -788,6 +834,396 @@ export function ProjectsCrudModule() {
         open={Boolean(deleteTarget)}
         title="Delete Demo Project?"
         message={`Remove "${deleteTarget?.title}" from the Projects Showcase?`}
+        onConfirm={handleDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
+    </div>
+  );
+}
+
+const CLIENT_SECTORS = [
+  'Government & Public Sector',
+  'Infrastructure & Highways',
+  'Commercial & Real Estate',
+  'Institutional & Civic',
+  'Industrial & Logistics',
+  'Digital Procurement & Supply',
+];
+
+const CLIENT_STATUSES = ['Active Partner', 'Ongoing Engagement', 'Completed Mandate'];
+
+export function ClientsCrudModule() {
+  const { data, updateSection, showToast } = useStore();
+  const clients = data.clients || [];
+  const [search, setSearch] = useState('');
+  const [modalMode, setModalMode] = useState(null);
+  const [selected, setSelected] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [form, setForm] = useState({
+    name: '',
+    initials: '',
+    sector: 'Government & Public Sector',
+    location: 'Jalgaon, Maharashtra',
+    engagement: '',
+    status: 'Active Partner',
+    since: String(new Date().getFullYear()),
+    summary: '',
+    deliverablesText: '',
+    isDemo: true,
+  });
+
+  const openCreate = () => {
+    setForm({
+      name: '',
+      initials: '',
+      sector: 'Government & Public Sector',
+      location: 'Jalgaon, Maharashtra (Demonstration Entry)',
+      engagement: 'PWD Registration & Online Tendering',
+      status: 'Active Partner',
+      since: String(new Date().getFullYear()),
+      summary: '',
+      deliverablesText: 'Compliance Support\nBid Management\nSite Coordination',
+      isDemo: true,
+    });
+    setSelected(null);
+    setModalMode('create');
+  };
+
+  const openEdit = (client) => {
+    setForm({
+      ...client,
+      initials: client.initials || '',
+      deliverablesText: (client.deliverables || []).join('\n'),
+      isDemo: Boolean(client.isDemo),
+    });
+    setSelected(client);
+    setModalMode('edit');
+  };
+
+  const openView = (client) => {
+    setSelected(client);
+    setModalMode('view');
+  };
+
+  const handleSave = (e) => {
+    e.preventDefault();
+    if (!form.name.trim()) {
+      showToast('Client name is required.', 'error');
+      return;
+    }
+    const derivedInitials =
+      form.initials.trim().slice(0, 2).toUpperCase() ||
+      form.name
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0])
+        .join('')
+        .toUpperCase();
+
+    const payload = {
+      name: form.name.trim(),
+      initials: derivedInitials,
+      sector: form.sector,
+      location: form.location.trim() || 'Maharashtra',
+      engagement: form.engagement.trim() || 'Infrastructure & Consultancy',
+      status: form.status || 'Active Partner',
+      since: form.since.trim(),
+      summary: form.summary.trim(),
+      deliverables: form.deliverablesText
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      isDemo: Boolean(form.isDemo),
+    };
+
+    if (modalMode === 'create') {
+      updateSection('clients', (prev = []) => [{ ...payload, id: `cli-${Date.now()}` }, ...prev]);
+      showToast('Client entry added to Our Clients.', 'success');
+    } else if (modalMode === 'edit' && selected) {
+      updateSection('clients', (prev = []) =>
+        prev.map((c) => (c.id === selected.id ? { ...c, ...payload } : c))
+      );
+      showToast('Client entry updated.', 'success');
+    }
+    setModalMode(null);
+  };
+
+  const handleDelete = () => {
+    if (!deleteTarget) return;
+    updateSection('clients', (prev = []) => prev.filter((c) => c.id !== deleteTarget.id));
+    showToast('Client entry deleted.', 'success');
+    setDeleteTarget(null);
+  };
+
+  const filteredClients = clients.filter((c) => {
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      c.name.toLowerCase().includes(q) ||
+      (c.sector || '').toLowerCase().includes(q) ||
+      (c.engagement || '').toLowerCase().includes(q) ||
+      (c.location || '').toLowerCase().includes(q)
+    );
+  });
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="font-display text-xl font-extrabold text-[#0F213B]">Our Clients Management</h2>
+          <p className="text-xs sm:text-sm text-[#64748B]">
+            Manage client records, sectors, and engagement mandates displayed on the Our Clients page.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative">
+            <Icon name="search" className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search clients..."
+              className="pl-9 pr-4 py-2 rounded-full border border-slate-200 text-xs sm:text-sm bg-white focus:border-[#C59B3D] focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#152C4E] hover:bg-[#C59B3D] text-white hover:text-[#0F213B] text-xs sm:text-sm font-bold shadow-soft transition-colors cursor-pointer"
+          >
+            <Icon name="plus" className="w-4 h-4" />
+            <span>Add Client</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-3xl border border-slate-200/80 overflow-x-auto shadow-soft">
+        <table className="w-full text-left border-collapse min-w-[700px]">
+          <thead>
+            <tr className="bg-[#F8FAFC] border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-[#64748B]">
+              <th className="py-3.5 px-5">Client / Organization</th>
+              <th className="py-3.5 px-5">Sector &amp; Engagement</th>
+              <th className="py-3.5 px-5">Status</th>
+              <th className="py-3.5 px-5 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100 text-sm">
+            {filteredClients.map((c) => (
+              <tr key={c.id} className="hover:bg-[#F8FAFC]/60">
+                <td className="py-3.5 px-5">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#0F213B] text-[#D6B66B] font-display font-bold text-xs flex items-center justify-center shrink-0">
+                      {c.initials || c.name.slice(0, 2).toUpperCase()}
+                    </div>
+                    <div>
+                      <p className="font-bold text-[#0F213B]">{c.name}</p>
+                      <p className="text-xs text-[#64748B]">{c.location}</p>
+                    </div>
+                  </div>
+                </td>
+                <td className="py-3.5 px-5">
+                  <p className="text-xs font-semibold text-[#152C4E]">{c.sector}</p>
+                  <p className="text-[11px] text-[#64748B]">{c.engagement}</p>
+                </td>
+                <td className="py-3.5 px-5">
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                      {c.status || 'Active Partner'}
+                    </span>
+                    {c.isDemo && (
+                      <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                        Demo
+                      </span>
+                    )}
+                  </div>
+                </td>
+                <td className="py-3.5 px-5 text-right">
+                  <ActionButtons
+                    onView={() => openView(c)}
+                    onEdit={() => openEdit(c)}
+                    onDelete={() => setDeleteTarget(c)}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <AdminModal
+        open={Boolean(modalMode)}
+        title={
+          modalMode === 'view'
+            ? 'Client Details'
+            : modalMode === 'edit'
+            ? 'Edit Client'
+            : 'Add New Client'
+        }
+        onClose={() => setModalMode(null)}
+      >
+        {modalMode === 'view' && selected ? (
+          <div className="space-y-3 text-sm">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl bg-[#0F213B] text-[#D6B66B] font-display font-bold flex items-center justify-center">
+                {selected.initials || selected.name.slice(0, 2).toUpperCase()}
+              </div>
+              <div>
+                <h4 className="font-display text-lg font-bold text-[#0F213B]">{selected.name}</h4>
+                <p className="text-xs font-bold text-[#B58A38]">{selected.sector} • {selected.status}</p>
+              </div>
+            </div>
+            <p className="text-xs text-[#64748B]">Location: {selected.location}</p>
+            <p><strong className="text-[#0F213B]">Engagement:</strong> {selected.engagement}</p>
+            <p className="text-[#64748B] leading-relaxed">{selected.summary}</p>
+            {selected.deliverables && selected.deliverables.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {selected.deliverables.map((d, idx) => (
+                  <span key={idx} className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] text-xs font-medium text-[#0F213B]">
+                    {d}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <form onSubmit={handleSave} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold mb-1">Client / Organization Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Monogram (2 Letters)</label>
+                <input
+                  type="text"
+                  maxLength={2}
+                  placeholder="Auto"
+                  value={form.initials}
+                  onChange={(e) => setForm({ ...form, initials: e.target.value.toUpperCase() })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm uppercase"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold mb-1">Sector</label>
+                <select
+                  value={form.sector}
+                  onChange={(e) => setForm({ ...form, sector: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm bg-white"
+                >
+                  {CLIENT_SECTORS.map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Status</label>
+                <select
+                  value={form.status}
+                  onChange={(e) => setForm({ ...form, status: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm bg-white"
+                >
+                  {CLIENT_STATUSES.map((st) => (
+                    <option key={st} value={st}>{st}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold mb-1">Primary Engagement</label>
+                <input
+                  type="text"
+                  value={form.engagement}
+                  onChange={(e) => setForm({ ...form, engagement: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">Association Year</label>
+                <input
+                  type="text"
+                  value={form.since}
+                  onChange={(e) => setForm({ ...form, since: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold mb-1">Location / Label</label>
+              <input
+                type="text"
+                value={form.location}
+                onChange={(e) => setForm({ ...form, location: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold mb-1">Engagement Summary</label>
+              <textarea
+                rows={3}
+                value={form.summary}
+                onChange={(e) => setForm({ ...form, summary: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold mb-1">Key Deliverables (one per line)</label>
+              <textarea
+                rows={2}
+                value={form.deliverablesText}
+                onChange={(e) => setForm({ ...form, deliverablesText: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-xs"
+              />
+            </div>
+
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F213B] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={form.isDemo}
+                onChange={(e) => setForm({ ...form, isDemo: e.target.checked })}
+                className="rounded"
+              />
+              <span>Mark as Demonstration Entry</span>
+            </label>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setModalMode(null)}
+                className="px-4 py-2 rounded-xl border border-[#152C4E]/20 text-sm font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-xl bg-[#152C4E] text-white text-sm font-semibold cursor-pointer"
+              >
+                Save Client
+              </button>
+            </div>
+          </form>
+        )}
+      </AdminModal>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Delete Client Entry?"
+        message={`Remove "${deleteTarget?.name}" from Our Clients?`}
         onConfirm={handleDelete}
         onCancel={() => setDeleteTarget(null)}
       />
@@ -870,22 +1306,22 @@ export function TenderingCrudModule() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#171345]">Tendering &amp; Consultancy Management</h2>
-          <p className="text-xs sm:text-sm text-[#74758A]">
+          <h2 className="font-display text-xl font-bold text-[#0F213B]">Tendering &amp; Consultancy Management</h2>
+          <p className="text-xs sm:text-sm text-[#64748B]">
             Manage tendering desk modules and CTA banner content.
           </p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#211B63] hover:bg-[#B58A38] text-white text-xs sm:text-sm font-bold cursor-pointer self-start"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#152C4E] hover:bg-[#B58A38] text-white text-xs sm:text-sm font-bold cursor-pointer self-start"
         >
           <Icon name="plus" className="w-4 h-4" />
           <span>Add Consultancy Module</span>
         </button>
       </div>
 
-      <form onSubmit={saveCta} className="bg-white rounded-2xl p-6 border border-[#211B63]/10 shadow-sm space-y-4">
+      <form onSubmit={saveCta} className="bg-white rounded-2xl p-6 border border-[#152C4E]/10 shadow-sm space-y-4">
         <h3 className="font-display font-bold text-sm uppercase tracking-wider text-[#B58A38]">
           Page Call-To-Action Banner
         </h3>
@@ -896,7 +1332,7 @@ export function TenderingCrudModule() {
               type="text"
               value={ctaForm.ctaHeading}
               onChange={(e) => setCtaForm({ ...ctaForm, ctaHeading: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
             />
           </div>
           <div>
@@ -905,7 +1341,7 @@ export function TenderingCrudModule() {
               type="text"
               value={ctaForm.ctaButtonText}
               onChange={(e) => setCtaForm({ ...ctaForm, ctaButtonText: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
             />
           </div>
         </div>
@@ -915,7 +1351,7 @@ export function TenderingCrudModule() {
             type="text"
             value={ctaForm.ctaSubtext}
             onChange={(e) => setCtaForm({ ...ctaForm, ctaSubtext: e.target.value })}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
           />
         </div>
         <button type="submit" className="px-5 py-2 rounded-xl bg-[#B58A38] text-white text-xs font-bold cursor-pointer">
@@ -923,19 +1359,19 @@ export function TenderingCrudModule() {
         </button>
       </form>
 
-      <div className="bg-white rounded-2xl border border-[#211B63]/10 overflow-x-auto shadow-sm">
+      <div className="bg-white rounded-2xl border border-[#152C4E]/10 overflow-x-auto shadow-sm">
         <table className="w-full text-left border-collapse min-w-[600px]">
           <thead>
-            <tr className="bg-[#F7F8FC] border-b border-[#211B63]/10 text-xs font-bold uppercase tracking-wider text-[#74758A]">
+            <tr className="bg-[#F8FAFC] border-b border-[#152C4E]/10 text-xs font-bold uppercase tracking-wider text-[#64748B]">
               <th className="py-3.5 px-5">Module Title</th>
               <th className="py-3.5 px-5">Tag</th>
               <th className="py-3.5 px-5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#211B63]/10 text-sm">
+          <tbody className="divide-y divide-[#152C4E]/10 text-sm">
             {tc.modules.map((m) => (
-              <tr key={m.id} className="hover:bg-[#F7F8FC]/60">
-                <td className="py-3.5 px-5 font-bold text-[#171345]">{m.title}</td>
+              <tr key={m.id} className="hover:bg-[#F8FAFC]/60">
+                <td className="py-3.5 px-5 font-bold text-[#0F213B]">{m.title}</td>
                 <td className="py-3.5 px-5 text-xs font-semibold text-[#B58A38]">{m.tag}</td>
                 <td className="py-3.5 px-5 text-right">
                   <ActionButtons
@@ -957,10 +1393,10 @@ export function TenderingCrudModule() {
       >
         {modalMode === 'view' && selected ? (
           <div className="space-y-3 text-sm">
-            <span className="px-2.5 py-1 rounded-full bg-[#211B63]/10 text-[#211B63] text-xs font-bold">{selected.tag}</span>
-            <h4 className="font-display text-lg font-bold text-[#171345]">{selected.title}</h4>
-            <p className="text-[#74758A]">{selected.summary}</p>
-            <ul className="list-disc pl-5 text-xs text-[#25243A] space-y-1">
+            <span className="px-2.5 py-1 rounded-full bg-[#152C4E]/10 text-[#152C4E] text-xs font-bold">{selected.tag}</span>
+            <h4 className="font-display text-lg font-bold text-[#0F213B]">{selected.title}</h4>
+            <p className="text-[#64748B]">{selected.summary}</p>
+            <ul className="list-disc pl-5 text-xs text-[#1E293B] space-y-1">
               {(selected.highlights || []).map((h, i) => <li key={i}>{h}</li>)}
             </ul>
           </div>
@@ -974,7 +1410,7 @@ export function TenderingCrudModule() {
                   required
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
                 />
               </div>
               <div>
@@ -983,7 +1419,7 @@ export function TenderingCrudModule() {
                   type="text"
                   value={form.tag}
                   onChange={(e) => setForm({ ...form, tag: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
                 />
               </div>
             </div>
@@ -993,7 +1429,7 @@ export function TenderingCrudModule() {
                 rows={3}
                 value={form.summary}
                 onChange={(e) => setForm({ ...form, summary: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm"
               />
             </div>
             <div>
@@ -1002,14 +1438,14 @@ export function TenderingCrudModule() {
                 rows={3}
                 value={form.highlightsText}
                 onChange={(e) => setForm({ ...form, highlightsText: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-xs"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-xs"
               />
             </div>
             <div className="flex justify-end gap-3">
-              <button type="button" onClick={() => setModalMode(null)} className="px-4 py-2 rounded-xl border border-[#211B63]/20 text-sm font-semibold cursor-pointer">
+              <button type="button" onClick={() => setModalMode(null)} className="px-4 py-2 rounded-xl border border-[#152C4E]/20 text-sm font-semibold cursor-pointer">
                 Cancel
               </button>
-              <button type="submit" className="px-5 py-2 rounded-xl bg-[#211B63] text-white text-sm font-semibold cursor-pointer">
+              <button type="submit" className="px-5 py-2 rounded-xl bg-[#152C4E] text-white text-sm font-semibold cursor-pointer">
                 Save Module
               </button>
             </div>
@@ -1076,13 +1512,13 @@ export function GalleryCrudModule() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#171345]">Gallery Management</h2>
-          <p className="text-xs sm:text-sm text-[#74758A]">Manage images and captions shown in the Homepage Showcase.</p>
+          <h2 className="font-display text-xl font-bold text-[#0F213B]">Gallery Management</h2>
+          <p className="text-xs sm:text-sm text-[#64748B]">Manage images and captions shown in the Homepage Showcase.</p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#211B63] hover:bg-[#B58A38] text-white text-xs sm:text-sm font-bold cursor-pointer self-start"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#152C4E] hover:bg-[#B58A38] text-white text-xs sm:text-sm font-bold cursor-pointer self-start"
         >
           <Icon name="plus" className="w-4 h-4" />
           <span>Add Gallery Image</span>
@@ -1091,15 +1527,15 @@ export function GalleryCrudModule() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {data.gallery.map((item) => (
-          <div key={item.id} className="bg-white rounded-2xl overflow-hidden border border-[#211B63]/10 shadow-sm flex flex-col">
+          <div key={item.id} className="bg-white rounded-2xl overflow-hidden border border-[#152C4E]/10 shadow-sm flex flex-col">
             <img src={item.image} alt={item.title} className="w-full h-44 object-cover" />
             <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
               <div>
                 <span className="text-[11px] font-bold uppercase text-[#B58A38]">{item.category}</span>
-                <h3 className="font-display font-bold text-sm text-[#171345] mt-0.5">{item.title}</h3>
-                <p className="text-xs text-[#74758A] mt-1 line-clamp-2">{item.caption}</p>
+                <h3 className="font-display font-bold text-sm text-[#0F213B] mt-0.5">{item.title}</h3>
+                <p className="text-xs text-[#64748B] mt-1 line-clamp-2">{item.caption}</p>
               </div>
-              <div className="pt-2 border-t border-[#211B63]/10 flex justify-end">
+              <div className="pt-2 border-t border-[#152C4E]/10 flex justify-end">
                 <ActionButtons
                   onView={() => openView(item)}
                   onEdit={() => openEdit(item)}
@@ -1120,37 +1556,37 @@ export function GalleryCrudModule() {
           <div className="space-y-3">
             <img src={selected.image} alt={selected.title} className="w-full h-60 object-cover rounded-xl" />
             <p className="text-xs font-bold uppercase text-[#B58A38]">{selected.category}</p>
-            <h4 className="font-display text-lg font-bold text-[#171345]">{selected.title}</h4>
-            <p className="text-sm text-[#74758A]">{selected.caption}</p>
+            <h4 className="font-display text-lg font-bold text-[#0F213B]">{selected.title}</h4>
+            <p className="text-sm text-[#64748B]">{selected.caption}</p>
           </div>
         ) : (
           <form onSubmit={handleSave} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold mb-1">Title *</label>
-                <input type="text" required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm" />
+                <input type="text" required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm" />
               </div>
               <div>
                 <label className="block text-xs font-semibold mb-1">Category</label>
-                <input type="text" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm" />
+                <input type="text" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm" />
               </div>
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Image Path / Preset</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input type="text" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm" />
-                <select value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm bg-white">
+                <input type="text" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm" />
+                <select value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm bg-white">
                   {IMAGE_PRESETS.map((p) => <option key={p.url + p.label} value={p.url}>{p.label}</option>)}
                 </select>
               </div>
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Caption</label>
-              <textarea rows={2} value={form.caption} onChange={(e) => setForm({ ...form, caption: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm" />
+              <textarea rows={2} value={form.caption} onChange={(e) => setForm({ ...form, caption: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm" />
             </div>
             <div className="flex justify-end gap-3">
-              <button type="button" onClick={() => setModalMode(null)} className="px-4 py-2 rounded-xl border border-[#211B63]/20 text-sm font-semibold cursor-pointer">Cancel</button>
-              <button type="submit" className="px-5 py-2 rounded-xl bg-[#211B63] text-white text-sm font-semibold cursor-pointer">Save</button>
+              <button type="button" onClick={() => setModalMode(null)} className="px-4 py-2 rounded-xl border border-[#152C4E]/20 text-sm font-semibold cursor-pointer">Cancel</button>
+              <button type="submit" className="px-5 py-2 rounded-xl bg-[#152C4E] text-white text-sm font-semibold cursor-pointer">Save</button>
             </div>
           </form>
         )}
@@ -1220,38 +1656,38 @@ export function TestimonialsCrudModule() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#171345]">Testimonials (Demonstration Content)</h2>
-          <p className="text-xs sm:text-sm text-[#74758A]">
+          <h2 className="font-display text-xl font-bold text-[#0F213B]">Testimonials (Demonstration Content)</h2>
+          <p className="text-xs sm:text-sm text-[#64748B]">
             Manage illustrative demonstration feedback cards. Always marked as demonstration content on the public website.
           </p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#211B63] hover:bg-[#B58A38] text-white text-xs sm:text-sm font-bold cursor-pointer self-start"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#152C4E] hover:bg-[#B58A38] text-white text-xs sm:text-sm font-bold cursor-pointer self-start"
         >
           <Icon name="plus" className="w-4 h-4" />
           <span>Add Sample Testimonial</span>
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#211B63]/10 overflow-x-auto shadow-sm">
+      <div className="bg-white rounded-2xl border border-[#152C4E]/10 overflow-x-auto shadow-sm">
         <table className="w-full text-left border-collapse min-w-[600px]">
           <thead>
-            <tr className="bg-[#F7F8FC] border-b border-[#211B63]/10 text-xs font-bold uppercase tracking-wider text-[#74758A]">
+            <tr className="bg-[#F8FAFC] border-b border-[#152C4E]/10 text-xs font-bold uppercase tracking-wider text-[#64748B]">
               <th className="py-3.5 px-5">Name / Label</th>
               <th className="py-3.5 px-5">Excerpt</th>
               <th className="py-3.5 px-5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#211B63]/10 text-sm">
+          <tbody className="divide-y divide-[#152C4E]/10 text-sm">
             {data.testimonials.map((t) => (
-              <tr key={t.id} className="hover:bg-[#F7F8FC]/60">
+              <tr key={t.id} className="hover:bg-[#F8FAFC]/60">
                 <td className="py-3.5 px-5">
-                  <p className="font-bold text-[#171345]">{t.name}</p>
-                  <p className="text-xs text-[#74758A]">{t.role}</p>
+                  <p className="font-bold text-[#0F213B]">{t.name}</p>
+                  <p className="text-xs text-[#64748B]">{t.role}</p>
                 </td>
-                <td className="py-3.5 px-5 text-xs text-[#74758A] max-w-md truncate">{t.quote}</td>
+                <td className="py-3.5 px-5 text-xs text-[#64748B] max-w-md truncate">{t.quote}</td>
                 <td className="py-3.5 px-5 text-right">
                   <ActionButtons
                     onView={() => openView(t)}
@@ -1273,27 +1709,27 @@ export function TestimonialsCrudModule() {
         {modalMode === 'view' && selected ? (
           <div className="space-y-3 text-sm">
             <span className="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Demonstration Entry</span>
-            <p className="italic text-[#25243A]">"{selected.quote}"</p>
-            <p className="font-bold text-[#171345]">{selected.name}</p>
-            <p className="text-xs text-[#74758A]">{selected.role}</p>
+            <p className="italic text-[#1E293B]">"{selected.quote}"</p>
+            <p className="font-bold text-[#0F213B]">{selected.name}</p>
+            <p className="text-xs text-[#64748B]">{selected.role}</p>
           </div>
         ) : (
           <form onSubmit={handleSave} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold mb-1">Stakeholder Name / Label *</label>
-              <input type="text" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm" />
+              <input type="text" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm" />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Role (include Demonstration label)</label>
-              <input type="text" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm" />
+              <input type="text" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm" />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Quote *</label>
-              <textarea rows={3} required value={form.quote} onChange={(e) => setForm({ ...form, quote: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#211B63]/20 text-sm" />
+              <textarea rows={3} required value={form.quote} onChange={(e) => setForm({ ...form, quote: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#152C4E]/20 text-sm" />
             </div>
             <div className="flex justify-end gap-3">
-              <button type="button" onClick={() => setModalMode(null)} className="px-4 py-2 rounded-xl border border-[#211B63]/20 text-sm font-semibold cursor-pointer">Cancel</button>
-              <button type="submit" className="px-5 py-2 rounded-xl bg-[#211B63] text-white text-sm font-semibold cursor-pointer">Save</button>
+              <button type="button" onClick={() => setModalMode(null)} className="px-4 py-2 rounded-xl border border-[#152C4E]/20 text-sm font-semibold cursor-pointer">Cancel</button>
+              <button type="submit" className="px-5 py-2 rounded-xl bg-[#152C4E] text-white text-sm font-semibold cursor-pointer">Save</button>
             </div>
           </form>
         )}
@@ -1347,27 +1783,27 @@ export function InquiriesModule() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold text-[#171345]">Contact Inquiries</h2>
-          <p className="text-xs sm:text-sm text-[#74758A]">
+          <h2 className="font-display text-xl font-bold text-[#0F213B]">Contact Inquiries</h2>
+          <p className="text-xs sm:text-sm text-[#64748B]">
             View, search, filter, update status, and delete inquiries submitted via public forms.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
           <div className="relative">
-            <Icon name="search" className="w-4 h-4 text-[#74758A] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Icon name="search" className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, email, subject..."
-              className="pl-9 pr-3.5 py-2 rounded-xl border border-[#211B63]/20 text-xs sm:text-sm bg-white"
+              className="pl-9 pr-3.5 py-2 rounded-xl border border-[#152C4E]/20 text-xs sm:text-sm bg-white"
             />
           </div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3.5 py-2 rounded-xl border border-[#211B63]/20 text-xs sm:text-sm bg-white"
+            className="px-3.5 py-2 rounded-xl border border-[#152C4E]/20 text-xs sm:text-sm bg-white"
           >
             <option value="All">All Status</option>
             <option value="New">New</option>
@@ -1377,13 +1813,13 @@ export function InquiriesModule() {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#211B63]/10 overflow-x-auto shadow-sm">
+      <div className="bg-white rounded-2xl border border-[#152C4E]/10 overflow-x-auto shadow-sm">
         {filtered.length === 0 ? (
-          <div className="p-10 text-center text-sm text-[#74758A]">No matching inquiries found.</div>
+          <div className="p-10 text-center text-sm text-[#64748B]">No matching inquiries found.</div>
         ) : (
           <table className="w-full text-left border-collapse min-w-[720px]">
             <thead>
-              <tr className="bg-[#F7F8FC] border-b border-[#211B63]/10 text-xs font-bold uppercase tracking-wider text-[#74758A]">
+              <tr className="bg-[#F8FAFC] border-b border-[#152C4E]/10 text-xs font-bold uppercase tracking-wider text-[#64748B]">
                 <th className="py-3.5 px-5">Sender</th>
                 <th className="py-3.5 px-5">Service &amp; Subject</th>
                 <th className="py-3.5 px-5">Source</th>
@@ -1391,18 +1827,18 @@ export function InquiriesModule() {
                 <th className="py-3.5 px-5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#211B63]/10 text-sm">
+            <tbody className="divide-y divide-[#152C4E]/10 text-sm">
               {filtered.map((inq) => (
-                <tr key={inq.id} className="hover:bg-[#F7F8FC]/60">
+                <tr key={inq.id} className="hover:bg-[#F8FAFC]/60">
                   <td className="py-3.5 px-5">
-                    <p className="font-bold text-[#171345]">{inq.name}</p>
-                    <p className="text-xs text-[#74758A]">{inq.phone} • {inq.email}</p>
+                    <p className="font-bold text-[#0F213B]">{inq.name}</p>
+                    <p className="text-xs text-[#64748B]">{inq.phone} • {inq.email}</p>
                   </td>
                   <td className="py-3.5 px-5">
-                    <p className="font-semibold text-[#25243A] text-xs">{inq.subject}</p>
+                    <p className="font-semibold text-[#1E293B] text-xs">{inq.subject}</p>
                     <p className="text-[11px] text-[#B58A38]">{inq.service}</p>
                   </td>
-                  <td className="py-3.5 px-5 text-xs text-[#74758A]">{inq.source || 'Website'}</td>
+                  <td className="py-3.5 px-5 text-xs text-[#64748B]">{inq.source || 'Website'}</td>
                   <td className="py-3.5 px-5">
                     <select
                       value={inq.status}
@@ -1440,19 +1876,19 @@ export function InquiriesModule() {
       >
         {viewItem && (
           <div className="space-y-4 text-sm">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-[#F7F8FC]">
-              <div><span className="text-xs text-[#74758A]">Name:</span> <p className="font-bold">{viewItem.name}</p></div>
-              <div><span className="text-xs text-[#74758A]">Phone:</span> <p className="font-bold">{viewItem.phone}</p></div>
-              <div><span className="text-xs text-[#74758A]">Email:</span> <p className="font-bold break-all">{viewItem.email}</p></div>
-              <div><span className="text-xs text-[#74758A]">Service:</span> <p className="font-bold text-[#B58A38]">{viewItem.service}</p></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-[#F8FAFC]">
+              <div><span className="text-xs text-[#64748B]">Name:</span> <p className="font-bold">{viewItem.name}</p></div>
+              <div><span className="text-xs text-[#64748B]">Phone:</span> <p className="font-bold">{viewItem.phone}</p></div>
+              <div><span className="text-xs text-[#64748B]">Email:</span> <p className="font-bold break-all">{viewItem.email}</p></div>
+              <div><span className="text-xs text-[#64748B]">Service:</span> <p className="font-bold text-[#B58A38]">{viewItem.service}</p></div>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase text-[#74758A] mb-1">Subject</p>
-              <p className="font-bold text-[#171345]">{viewItem.subject}</p>
+              <p className="text-xs font-bold uppercase text-[#64748B] mb-1">Subject</p>
+              <p className="font-bold text-[#0F213B]">{viewItem.subject}</p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase text-[#74758A] mb-1">Message</p>
-              <p className="p-4 rounded-xl bg-[#F7F8FC] text-[#25243A] leading-relaxed">{viewItem.message}</p>
+              <p className="text-xs font-bold uppercase text-[#64748B] mb-1">Message</p>
+              <p className="p-4 rounded-xl bg-[#F8FAFC] text-[#1E293B] leading-relaxed">{viewItem.message}</p>
             </div>
           </div>
         )}

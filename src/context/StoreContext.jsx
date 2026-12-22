@@ -21,6 +21,7 @@ function loadPersistedState() {
         ...INITIAL_STATE.tenderingConsultancy,
         ...(parsed.tenderingConsultancy || {}),
       },
+      clients: Array.isArray(parsed.clients) ? parsed.clients : INITIAL_STATE.clients,
       seo: { ...INITIAL_STATE.seo, ...(parsed.seo || {}) },
       websiteSettings: { ...INITIAL_STATE.websiteSettings, ...(parsed.websiteSettings || {}) },
     };
