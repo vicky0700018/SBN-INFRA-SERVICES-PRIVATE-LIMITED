@@ -71,7 +71,7 @@ export function ContactPage() {
         eyebrow="Get In Touch"
         title={`Contact ${companyProfile.name}`}
         text="Reach our Jalgaon corporate office for construction partnerships, project management, online tendering, PWD registration, and consultancy requirements."
-        image="/images/contact-office-visual.png"
+        image="/images/about-engineering.png"
       />
 
       {/* Main Content */}

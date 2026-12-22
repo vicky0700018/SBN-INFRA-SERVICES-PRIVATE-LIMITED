@@ -14,7 +14,7 @@ export function AboutPage({ navigate }) {
         eyebrow="Corporate Profile"
         title={`About ${companyProfile.name}`}
         text="Dedicated civil infrastructure execution, construction coordination, government tendering, and project management advisory."
-        image={aboutContent.heroImage}
+        image="/images/gallery-1.png"
       />
 
       {/* Company Introduction & Background */}
