@@ -19,8 +19,8 @@ export function SbnLogo({ variant = 'light', className = '' }) {
           width="44"
           height="44"
           rx="10"
-          fill={isDarkBg ? '#171345' : '#211B63'}
-          stroke="#B58A38"
+          fill={isDarkBg ? '#152C4E' : '#1E3A5F'}
+          stroke="#C59B3D"
           strokeWidth="2"
         />
         {/* Architectural skyline & bridge truss */}
@@ -41,34 +41,34 @@ export function SbnLogo({ variant = 'light', className = '' }) {
         {/* Bridge arch foundation line */}
         <path
           d="M8 35H40"
-          stroke="#D6B66B"
+          stroke="#DEC078"
           strokeWidth="2.2"
           strokeLinecap="round"
         />
         <path
           d="M14 29C19 25 29 25 34 29"
-          stroke="#171345"
+          stroke="#152C4E"
           strokeWidth="1.6"
           strokeLinecap="round"
         />
         <defs>
           <linearGradient id="sbnGold" x1="19.5" y1="9" x2="28" y2="35" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#E6C980" />
-            <stop offset="1" stopColor="#B58A38" />
+            <stop stopColor="#E8CF8E" />
+            <stop offset="1" stopColor="#C59B3D" />
           </linearGradient>
         </defs>
       </svg>
       <div className="leading-tight text-left">
         <div
           className={`font-display font-extrabold tracking-wide text-base sm:text-lg ${
-            isDarkBg ? 'text-white' : 'text-[#211B63]'
+            isDarkBg ? 'text-white' : 'text-[#1E3A5F]'
           }`}
         >
-          SBN <span className="text-[#D6B66B]">INFRA</span>
+          SBN <span className="text-[#DEC078]">INFRA</span>
         </div>
         <div
           className={`text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase ${
-            isDarkBg ? 'text-white/75' : 'text-[#74758A]'
+            isDarkBg ? 'text-white/75' : 'text-[#64748B]'
           }`}
         >
           &amp; Services Pvt. Ltd.

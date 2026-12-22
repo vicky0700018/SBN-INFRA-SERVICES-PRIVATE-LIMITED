@@ -1,4 +1,4 @@
-export const STORAGE_KEY = 'sbn_infra_portal_state_v1';
+export const STORAGE_KEY = 'sbn_infra_portal_state_v3';
 export const AUTH_STORAGE_KEY = 'sbn_infra_demo_admin_auth_v1';
 
 export const DEFAULT_IMAGES = {
@@ -77,12 +77,12 @@ export const INITIAL_STATE = {
   heroBanner: {
     image: DEFAULT_IMAGES.hero,
     heading: 'Building the Future, Connecting Nations',
-    subheading: 'Comprehensive Infrastructure, Construction & Project Management Solutions.',
-    description:
-      'SBN INFRA & SERVICES PRIVATE LIMITED delivers professional infrastructure, construction management, tendering, procurement, and government consultancy solutions with a commitment to quality, reliability, and timely execution.',
-    primaryButtonText: 'Explore Our Services',
+    subheading:
+      'Civil infrastructure, construction management, online tendering & government consultancy — delivered on time.',
+    description: '',
+    primaryButtonText: 'Explore Services',
     primaryButtonLink: '/services',
-    secondaryButtonText: 'Contact Our Team',
+    secondaryButtonText: 'Contact Us',
     secondaryButtonLink: '/contact',
   },
 
@@ -91,11 +91,11 @@ export const INITIAL_STATE = {
     introBadge: 'Corporate Overview',
     introHeading: 'Engineering Discipline Meets Public-Sector Readiness',
     introDescription:
-      'Based in Jalgaon, Maharashtra, SBN INFRA & SERVICES PRIVATE LIMITED bridges on-ground civil construction execution with structured project management, online tendering, e-procurement, and regulatory consultancy.',
+      'SBN INFRA & SERVICES PRIVATE LIMITED bridges on-ground civil construction with structured project management, online tendering, and regulatory consultancy.',
     showCoreServices: true,
     servicesHeading: 'Our Core Services',
     servicesSubheading:
-      'Integrated civil execution, digital tendering, and consultancy capabilities built for modern infrastructure demands.',
+      'Integrated civil execution, digital tendering, and consultancy capabilities.',
     showWhyChooseUs: true,
     whyChooseHeading: 'Why Partner With SBN INFRA',
     showProcess: true,
@@ -105,7 +105,7 @@ export const INITIAL_STATE = {
     showCommitment: true,
     commitmentHeading: 'Building Strong Foundations for a Better Tomorrow.',
     commitmentButtonText: 'Discuss Your Requirements',
-    showTestimonials: true,
+    showTestimonials: false,
     showContactPreview: true,
   },
 
@@ -113,7 +113,7 @@ export const INITIAL_STATE = {
     heroImage: DEFAULT_IMAGES.aboutOverview,
     secondaryImage: DEFAULT_IMAGES.aboutEngineering,
     introduction:
-      'SBN INFRA & SERVICES PRIVATE LIMITED (CIN: U71100MR2026PTC479545) is an incorporated infrastructure, construction, and consultancy company headquartered in Jalgaon, Maharashtra. We serve public-sector contractors, private developers, institutions, and enterprise stakeholders with disciplined engineering support and administrative clarity.',
+      'SBN INFRA & SERVICES PRIVATE LIMITED is an incorporated infrastructure, construction, and consultancy company headquartered in Jalgaon, Maharashtra. We serve public-sector contractors, private developers, institutions, and enterprise stakeholders with disciplined engineering support and administrative clarity.',
     background:
       'Modern infrastructure delivery demands seamless alignment between physical site execution and regulatory compliance. Our practice integrates civil construction management, project monitoring, government contractor registrations, online tendering, and GeM e-procurement under one coordinated roof.',
     businessOverview:

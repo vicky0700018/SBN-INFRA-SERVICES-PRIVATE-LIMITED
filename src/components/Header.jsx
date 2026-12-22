@@ -25,8 +25,8 @@ export function Header({ currentPath, navigate }) {
   return (
     <header className="sticky top-0 z-50 w-full transition-all duration-300">
       {data.websiteSettings.showAnnouncementBar && (
-        <div className="bg-[#171345] text-white/90 text-xs py-2 px-4 text-center border-b border-[#B58A38]/25">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#D6B66B] mr-2 align-middle" />
+        <div className="bg-[#152C4E] text-white/90 text-xs py-2 px-4 text-center border-b border-[#C59B3D]/25">
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#DEC078] mr-2 align-middle" />
           {data.websiteSettings.announcementText}
         </div>
       )}
@@ -34,8 +34,8 @@ export function Header({ currentPath, navigate }) {
       <div
         className={`transition-all duration-300 border-b ${
           scrolled
-            ? 'bg-[#171345]/95 backdrop-blur-md shadow-xl border-[#B58A38]/25 py-3'
-            : 'bg-[#211B63] border-white/10 py-3.5'
+            ? 'bg-[#152C4E]/95 backdrop-blur-md shadow-xl border-[#C59B3D]/25 py-3'
+            : 'bg-[#1E3A5F] border-white/10 py-3.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -45,7 +45,7 @@ export function Header({ currentPath, navigate }) {
               e.preventDefault();
               navigate('/');
             }}
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B66B] rounded-lg"
+            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DEC078] rounded-lg"
             aria-label={data.companyProfile.name}
           >
             <SbnLogo variant="light" />
@@ -65,13 +65,13 @@ export function Header({ currentPath, navigate }) {
                   }}
                   className={`relative px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
                     active
-                      ? 'text-[#D6B66B] bg-white/10'
-                      : 'text-white/90 hover:text-[#D6B66B] hover:bg-white/5'
+                      ? 'text-[#DEC078] bg-white/10'
+                      : 'text-white/90 hover:text-[#DEC078] hover:bg-white/5'
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute bottom-1 left-3.5 right-3.5 h-0.5 rounded-full bg-[#D6B66B]" />
+                    <span className="absolute bottom-1 left-3.5 right-3.5 h-0.5 rounded-full bg-[#DEC078]" />
                   )}
                 </a>
               );
@@ -87,8 +87,8 @@ export function Header({ currentPath, navigate }) {
               }}
               className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 shadow-md ${
                 currentPath === contactTab.path
-                  ? 'bg-[#D6B66B] text-[#171345]'
-                  : 'bg-[#B58A38] text-white hover:bg-[#D6B66B] hover:text-[#171345] hover:-translate-y-0.5'
+                  ? 'bg-[#DEC078] text-[#152C4E]'
+                  : 'bg-[#C59B3D] text-white hover:bg-[#DEC078] hover:text-[#152C4E] hover:-translate-y-0.5'
               }`}
             >
               <Icon name="phone" className="w-4 h-4" />
@@ -110,7 +110,7 @@ export function Header({ currentPath, navigate }) {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-white/10 bg-[#171345] animate-fade-in">
+          <div className="lg:hidden border-t border-white/10 bg-[#152C4E] animate-fade-in">
             <nav aria-label="Mobile navigation" className="max-w-7xl mx-auto px-4 py-4 space-y-1.5">
               {PUBLIC_NAV_ITEMS.map((item) => {
                 const active = currentPath === item.path;
@@ -125,8 +125,8 @@ export function Header({ currentPath, navigate }) {
                     }}
                     className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                       active
-                        ? 'bg-[#B58A38] text-white'
-                        : 'text-white/90 hover:bg-white/10 hover:text-[#D6B66B]'
+                        ? 'bg-[#C59B3D] text-white'
+                        : 'text-white/90 hover:bg-white/10 hover:text-[#DEC078]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -135,11 +135,11 @@ export function Header({ currentPath, navigate }) {
                 );
               })}
               <div className="pt-3 mt-3 border-t border-white/10 flex flex-wrap gap-3 text-xs text-white/75 px-2">
-                <a href={`tel:${data.contactInfo.phone1.replace(/\s+/g, '')}`} className="hover:text-[#D6B66B]">
+                <a href={`tel:${data.contactInfo.phone1.replace(/\s+/g, '')}`} className="hover:text-[#DEC078]">
                   {data.contactInfo.phone1}
                 </a>
                 <span>•</span>
-                <a href={`mailto:${data.contactInfo.email}`} className="hover:text-[#D6B66B]">
+                <a href={`mailto:${data.contactInfo.email}`} className="hover:text-[#DEC078]">
                   {data.contactInfo.email}
                 </a>
               </div>

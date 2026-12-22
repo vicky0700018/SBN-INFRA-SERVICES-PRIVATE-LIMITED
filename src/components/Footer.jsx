@@ -16,7 +16,7 @@ export function Footer({ navigate }) {
   ].filter((s) => s.url && s.url.trim() !== '');
 
   return (
-    <footer className="bg-[#171345] text-white border-t border-[#B58A38]/30">
+    <footer className="bg-[#1E3A5F] text-white border-t border-[#C59B3D]/30">
       <div className="h-1 gold-shimmer-line" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
@@ -35,7 +35,7 @@ export function Footer({ navigate }) {
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
               {companyProfile.description}
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-[#D6B66B] font-medium">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-[#DEC078] font-medium">
               <span>CIN:</span>
               <span className="text-white/90 font-mono">{companyProfile.cin}</span>
             </div>
@@ -64,7 +64,7 @@ export function Footer({ navigate }) {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#D6B66B] mb-4">
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#DEC078] mb-4">
               Quick Links
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -76,9 +76,9 @@ export function Footer({ navigate }) {
                       e.preventDefault();
                       navigate(item.path);
                     }}
-                    className="text-white/75 hover:text-[#D6B66B] transition-colors inline-flex items-center gap-1.5"
+                    className="text-white/75 hover:text-[#DEC078] transition-colors inline-flex items-center gap-1.5"
                   >
-                    <Icon name="chevronRight" className="w-3.5 h-3.5 text-[#B58A38]" />
+                    <Icon name="chevronRight" className="w-3.5 h-3.5 text-[#C59B3D]" />
                     <span>{item.label}</span>
                   </a>
                 </li>
@@ -90,7 +90,7 @@ export function Footer({ navigate }) {
                     e.preventDefault();
                     navigate('/admin/login');
                   }}
-                  className="text-[#D6B66B] hover:text-white transition-colors inline-flex items-center gap-1.5 font-medium"
+                  className="text-[#DEC078] hover:text-white transition-colors inline-flex items-center gap-1.5 font-medium"
                 >
                   <Icon name="lock" className="w-3.5 h-3.5" />
                   <span>Admin Login</span>
@@ -101,7 +101,7 @@ export function Footer({ navigate }) {
 
           {/* Our Services */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#D6B66B] mb-4">
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#DEC078] mb-4">
               Our Services
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -113,9 +113,9 @@ export function Footer({ navigate }) {
                       e.preventDefault();
                       navigate('/services');
                     }}
-                    className="text-white/75 hover:text-[#D6B66B] transition-colors inline-flex items-center gap-1.5"
+                    className="text-white/75 hover:text-[#DEC078] transition-colors inline-flex items-center gap-1.5"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#B58A38] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C59B3D] shrink-0" />
                     <span className="line-clamp-1">{srv.title}</span>
                   </a>
                 </li>
@@ -125,41 +125,41 @@ export function Footer({ navigate }) {
 
           {/* Contact Information */}
           <div className="lg:col-span-3 space-y-3.5 text-sm">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#D6B66B] mb-4">
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#DEC078] mb-4">
               Contact Information
             </h3>
             <div className="flex items-start gap-3 text-white/80">
-              <Icon name="mapPin" className="w-4 h-4 text-[#D6B66B] shrink-0 mt-1" />
+              <Icon name="mapPin" className="w-4 h-4 text-[#DEC078] shrink-0 mt-1" />
               <p className="leading-relaxed text-xs sm:text-sm">{contactInfo.address}</p>
             </div>
             <div className="flex items-start gap-3 text-white/80">
-              <Icon name="phone" className="w-4 h-4 text-[#D6B66B] shrink-0 mt-0.5" />
+              <Icon name="phone" className="w-4 h-4 text-[#DEC078] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <a
                   href={`tel:${contactInfo.phone1.replace(/\s+/g, '')}`}
-                  className="block hover:text-[#D6B66B] transition-colors"
+                  className="block hover:text-[#DEC078] transition-colors"
                 >
                   {contactInfo.phone1}
                 </a>
                 <a
                   href={`tel:${contactInfo.phone2.replace(/\s+/g, '')}`}
-                  className="block hover:text-[#D6B66B] transition-colors"
+                  className="block hover:text-[#DEC078] transition-colors"
                 >
                   {contactInfo.phone2}
                 </a>
               </div>
             </div>
             <div className="flex items-center gap-3 text-white/80">
-              <Icon name="mail" className="w-4 h-4 text-[#D6B66B] shrink-0" />
+              <Icon name="mail" className="w-4 h-4 text-[#DEC078] shrink-0" />
               <a
                 href={`mailto:${contactInfo.email}`}
-                className="hover:text-[#D6B66B] transition-colors break-all"
+                className="hover:text-[#DEC078] transition-colors break-all"
               >
                 {contactInfo.email}
               </a>
             </div>
             <div className="flex items-center gap-3 text-white/80">
-              <Icon name="globe" className="w-4 h-4 text-[#D6B66B] shrink-0" />
+              <Icon name="globe" className="w-4 h-4 text-[#DEC078] shrink-0" />
               <span>{companyProfile.website}</span>
             </div>
           </div>
@@ -167,7 +167,7 @@ export function Footer({ navigate }) {
       </div>
 
       {/* Bottom Legal & Credit Bar */}
-      <div className="bg-[#110D35] border-t border-white/10">
+      <div className="bg-[#152C4E] border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/65 text-center sm:text-left">
           <p>
             &copy; {new Date().getFullYear()} {companyProfile.name}. All rights reserved.
